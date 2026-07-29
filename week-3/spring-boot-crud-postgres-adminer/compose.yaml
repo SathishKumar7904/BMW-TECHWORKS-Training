@@ -18,9 +18,7 @@ services:
       retries: 10
 
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: sathish2101/spring-crud-api:1.0
     container_name: crud-api
     restart: unless-stopped
     depends_on:
@@ -32,7 +30,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-crudpassword}
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
     ports:
-      - "8080:8080"
+      - "8082:8082"
 
   adminer:
     image: adminer:5
